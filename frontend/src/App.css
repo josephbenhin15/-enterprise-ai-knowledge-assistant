@@ -1,3 +1,8 @@
+
+/* ==========================================
+   1. GLOBAL STYLES
+========================================== */
+
 * {
   box-sizing: border-box;
 }
@@ -6,7 +11,13 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f5f7fb;
+  color: #111827;
 }
+
+
+/* ==========================================
+   2. MAIN APPLICATION
+========================================== */
 
 .app {
   min-height: 100vh;
@@ -17,8 +28,9 @@ body {
 
 .chat-container {
   width: 100%;
-  max-width: 900px;
+  max-width: 1100px;
   height: 85vh;
+  min-height: 500px;
   background: white;
   border-radius: 16px;
   display: flex;
@@ -27,31 +39,160 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
+
+/* ==========================================
+   3. HEADER
+========================================== */
+
 .header {
   padding: 24px;
   border-bottom: 1px solid #e5e7eb;
   text-align: center;
+  background: #ffffff;
 }
 
 .header h1 {
   margin: 0;
   font-size: 28px;
+  color: #111827;
 }
 
 .header p {
   margin: 8px 0 0;
   color: #6b7280;
+  font-size: 16px;
 }
+
+
+/* ==========================================
+   4. PDF UPLOAD BUTTON
+========================================== */
+
+.upload-button {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.upload-button:hover {
+  background: #1d4ed8;
+}
+
+.upload-button:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   5. DOCUMENT SELECTOR
+========================================== */
+
+.document-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.document-selector label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.document-selector select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+}
+
+.document-selector select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.document-selector select:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   6. CHAT AREA
+========================================== */
 
 .chat-area {
   flex: 1;
   padding: 25px;
   overflow-y: auto;
+  background: #ffffff;
 }
+
+.chat-area::-webkit-scrollbar {
+  width: 7px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.chat-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* ==========================================
+   7. WELCOME MESSAGE
+========================================== */
+
+.welcome {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #6b7280;
+}
+
+.welcome h2 {
+  color: #111827;
+  margin-bottom: 5px;
+  font-size: 22px;
+}
+
+.welcome p {
+  font-size: 15px;
+}
+
+
+/* ==========================================
+   8. CHAT MESSAGES
+========================================== */
 
 .message {
   margin-bottom: 20px;
-  max-width: 75%;
+  max-width: 85%;
+  overflow-wrap: anywhere;
 }
 
 .message-label {
@@ -64,17 +205,34 @@ body {
 .message-content {
   padding: 14px 16px;
   border-radius: 12px;
-  line-height: 1.5;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
 }
+
+
+/* ==========================================
+   9. USER MESSAGE
+========================================== */
 
 .user-message {
   margin-left: auto;
+}
+
+.user-message .message-label {
+  text-align: right;
 }
 
 .user-message .message-content {
   background: #2563eb;
   color: white;
 }
+
+
+/* ==========================================
+   10. AI ASSISTANT MESSAGE
+========================================== */
 
 .assistant-message {
   margin-right: auto;
@@ -85,29 +243,88 @@ body {
   color: #111827;
 }
 
-.welcome {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #6b7280;
+
+/* ==========================================
+   11. SOURCE REFERENCES
+========================================== */
+
+.sources {
+  margin-top: 10px;
+  padding: 12px;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
-.welcome h2 {
-  color: #111827;
-  margin-bottom: 5px;
+.sources strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #1e293b;
 }
+
+
+/* ==========================================
+   12. CLICKABLE PDF CITATIONS
+========================================== */
+
+.source-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.source-link {
+  color: #2563eb;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.source-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.source-open {
+  color: #64748b;
+  font-size: 12px;
+}
+
+
+/* ==========================================
+   13. ERROR MESSAGE
+========================================== */
+
+.error-message {
+  padding: 10px 20px;
+  color: #dc2626;
+  font-size: 13px;
+  background: #fef2f2;
+  border-top: 1px solid #fecaca;
+}
+
+
+/* ==========================================
+   14. INPUT AREA
+========================================== */
 
 .input-area {
   display: flex;
   gap: 10px;
   padding: 20px;
   border-top: 1px solid #e5e7eb;
+  background: #ffffff;
 }
 
 .input-area input {
   flex: 1;
+  min-width: 0;
   padding: 14px;
   border: 1px solid #d1d5db;
   border-radius: 10px;
@@ -119,6 +336,16 @@ body {
   border-color: #2563eb;
 }
 
+.input-area input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   15. SEND BUTTON
+========================================== */
+
 .input-area button {
   padding: 14px 24px;
   border: none;
@@ -127,6 +354,11 @@ body {
   color: white;
   font-size: 16px;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.input-area button:hover:not(:disabled) {
+  background: #1d4ed8;
 }
 
 .input-area button:disabled {
@@ -134,17 +366,80 @@ body {
   cursor: not-allowed;
 }
 
-.sources {
-  margin-top: 10px;
-  padding: 10px;
-  background: #f8fafc;
-  border-left: 3px solid #2563eb;
-  font-size: 13px;
-  color: #475569;
+
+/* ==========================================
+   16. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+  .app {
+    padding: 12px;
+  }
+
+  .chat-container {
+    height: 94vh;
+    min-height: 400px;
+  }
+
+  .header {
+    padding: 18px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+  .document-selector {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .chat-area {
+    padding: 16px;
+  }
+
+  .message {
+    max-width: 95%;
+  }
+
+  .input-area {
+    padding: 12px;
+  }
+
+  .input-area input {
+    font-size: 14px;
+  }
+
+  .input-area button {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
 }
 
-.sources strong {
-  display: block;
-  margin-bottom: 5px;
-  color: #1e293b;
+
+.clear-chat-button {
+  display: inline-block;
+  margin: 14px 0 0 10px;
+  padding: 10px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.clear-chat-button:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.clear-chat-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

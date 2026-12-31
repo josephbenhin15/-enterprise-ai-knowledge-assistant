@@ -1,0 +1,19 @@
+{
+  "uid": "enterprise-rag-overview",
+  "title": "Enterprise RAG Agent - Overview",
+  "tags": ["rag", "llm", "observability"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {"id": 1, "type": "stat", "title": "Chat requests", "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0}, "targets": [{"expr": "sum(rag_requests_total)", "refId": "A"}]},
+    {"id": 2, "type": "stat", "title": "Chat errors", "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0}, "targets": [{"expr": "sum(rag_errors_total)", "refId": "A"}]},
+    {"id": 3, "type": "timeseries", "title": "Request rate (per second)", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}, "targets": [{"expr": "rate(rag_requests_total[5m])", "refId": "A"}]},
+    {"id": 4, "type": "timeseries", "title": "Retrieval latency p95", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4}, "targets": [{"expr": "histogram_quantile(0.95, sum(rate(rag_retrieval_latency_seconds_bucket[5m])) by (le))", "refId": "A"}]},
+    {"id": 5, "type": "timeseries", "title": "Generation latency p95", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}, "targets": [{"expr": "histogram_quantile(0.95, sum(rate(rag_generation_latency_seconds_bucket[5m])) by (le))", "refId": "A"}]},
+    {"id": 6, "type": "timeseries", "title": "Total request latency p95", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12}, "targets": [{"expr": "histogram_quantile(0.95, sum(rate(rag_request_latency_seconds_bucket[5m])) by (le))", "refId": "A"}]},
+    {"id": 7, "type": "timeseries", "title": "Chunks retrieved", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}, "targets": [{"expr": "rag_last_retrieval_chunks", "refId": "A"}]},
+    {"id": 8, "type": "timeseries", "title": "Retrieval modes", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20}, "targets": [{"expr": "sum by (mode) (rag_retrieval_modes_total)", "refId": "A"}]}
+  ]
+}
